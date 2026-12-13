@@ -1,0 +1,18 @@
+BUILD APK WITHOUT ANDROID STUDIO (GitHub Actions)
+
+1. Create/sign in to a GitHub account at https://github.com
+2. Click the + button (top right) > New repository.
+3. Name it DesignX-Client-Portal. Choose Private or Public, then Create repository.
+4. On the empty repository page choose "uploading an existing file".
+5. Extract this ZIP on your computer. Open the extracted DesignX_Android_Project folder.
+6. Upload ALL files and folders INSIDE that folder to the GitHub repository. Make sure the .github folder is included. If .github is hidden, enable viewing hidden files in your file manager.
+7. Commit the upload to the main branch.
+8. Open the repository's Actions tab. Select "Build DesignX APK" on the left, then click "Run workflow" if it has not started automatically.
+9. Wait for the workflow to finish with a green check mark.
+10. Open the completed workflow run. Scroll to Artifacts and download "DesignX-Client-Portal-APK".
+11. Extract the downloaded artifact ZIP. It contains app-debug.apk.
+12. Transfer app-debug.apk to your Android phone, tap it, and allow "Install unknown apps" for the browser/files app if Android asks. Then install.
+
+If GitHub does not show the Actions workflow, check that .github/workflows/build-apk.yml was uploaded at the repository root (not nested inside another DesignX_Android_Project folder).
+
+NOTE: This creates a debug APK for testing/sideloading, not a Play Store release. The app currently contains demo client details/content and demo notification behavior; real multi-client login, live billing/content sync and reliable push notifications need a backend.
