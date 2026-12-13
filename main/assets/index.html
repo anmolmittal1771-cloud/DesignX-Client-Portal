@@ -1,0 +1,498 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101114">
+<title>DesignX 24×7 | Client Portal</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f4f5f8;--dark:#101114;--card:#fff;
+  --orange:#ff762e;--blue:#2689e8;
+  --muted:#858b98;--green:#16a36a;
+}
+body{
+  font-family:Arial,sans-serif;background:var(--bg);
+  color:#191b21;max-width:520px;margin:auto;
+  min-height:100vh;padding-bottom:85px;
+}
+header{
+  background:var(--dark);color:white;padding:22px 20px;
+  border-radius:0 0 25px 25px;
+}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--orange)}
+.sublogo{font-size:9px;color:#aaa;letter-spacing:4px;margin-top:4px}
+.avatar{
+  width:42px;height:42px;border-radius:50%;
+  background:linear-gradient(135deg,var(--orange),var(--blue));
+  display:grid;place-items:center;font-weight:bold;
+}
+.welcome{margin-top:28px}
+.welcome small{color:#b9bdc7}
+.welcome h2{font-size:25px;margin:8px 0}
+.welcome p{color:#b9bdc7;font-size:13px}
+.container{padding:20px}
+.section-title{
+  display:flex;justify-content:space-between;
+  align-items:center;margin:23px 0 14px;
+}
+.section-title h3{font-size:17px}
+.muted{font-size:12px;color:var(--muted)}
+.stats{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+  margin-top:20px;
+}
+.card{
+  background:var(--card);padding:17px;border-radius:17px;
+  box-shadow:0 3px 15px #00000008;
+}
+.stat-icon{font-size:22px}
+.stat-value{font-size:23px;font-weight:800;margin:12px 0 5px}
+.stat-label{font-size:12px;color:var(--muted)}
+.full{grid-column:1/-1}
+.progress{
+  height:7px;background:#eceef2;border-radius:20px;
+  margin:12px 0;overflow:hidden;
+}
+.progress div{height:100%;background:var(--orange);width:65%}
+.btn{
+  border:0;border-radius:11px;padding:11px 15px;
+  font-weight:700;cursor:pointer;font-size:12px;
+}
+.primary{background:var(--orange);color:white}
+.secondary{background:#fff0e9;color:#e76524}
+.blue{background:#e9f3ff;color:#267bd0}
+.green{background:#e6f8ef;color:#15945f}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.item{
+  background:white;padding:15px;border-radius:14px;
+  margin-bottom:11px;
+}
+.item h4{font-size:14px;margin-bottom:7px}
+.item p{font-size:12px;color:var(--muted);line-height:1.6}
+.tag{
+  display:inline-block;padding:6px 9px;border-radius:7px;
+  font-size:10px;font-weight:700;background:#fff0e9;color:#e76524;
+}
+.tag.blue{background:#eaf3ff;color:#267bd0}
+.tag.green{background:#e6f8ef;color:#15945f}
+.tag.gray{background:#eff0f3;color:#747985}
+.tabs{display:none}
+.page{display:none}
+.page.active{display:block}
+nav{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:520px;background:white;
+  display:flex;justify-content:space-around;
+  padding:12px 3px 17px;box-shadow:0 -4px 20px #0000000c;
+  z-index:5;
+}
+nav button{
+  border:0;background:none;color:#9095a0;
+  font-size:10px;display:flex;flex-direction:column;
+  align-items:center;gap:5px;cursor:pointer;
+}
+nav button b{font-size:21px}
+nav button.active{color:var(--orange);font-weight:bold}
+.badge{
+  background:#ff633e;color:white;border-radius:50%;
+  padding:2px 6px;font-size:9px;margin-left:4px;
+}
+input,textarea,select{
+  width:100%;padding:12px;border:1px solid #e3e5e9;
+  border-radius:10px;margin:8px 0 14px;
+  font:inherit;font-size:13px;
+}
+label{font-size:12px;font-weight:bold}
+.notice{
+  background:#fff5ee;border-left:4px solid var(--orange);
+  border-radius:10px;padding:14px;font-size:12px;
+  line-height:1.6;margin-top:15px;
+}
+.empty{text-align:center;padding:35px;color:var(--muted)}
+footer{text-align:center;color:#999;font-size:10px;padding:20px}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="top">
+    <div>
+      <div class="logo">DESIGN<span>X</span></div>
+      <div class="sublogo">24 × 7 DIGITAL GROWTH</div>
+    </div>
+    <div class="avatar">DX</div>
+  </div>
+
+  <div class="welcome">
+    <small>CLIENT PORTAL</small>
+    <h2>Hello, <span id="clientName">Rahul</span> 👋</h2>
+    <p>Welcome to your brand growth dashboard.</p>
+  </div>
+</header>
+
+<div class="container">
+
+<!-- DASHBOARD -->
+<section class="page active" id="dashboard">
+
+  <div class="stats">
+    <div class="card">
+      <div class="stat-icon">📅</div>
+      <div class="stat-value" id="postCount">12</div>
+      <div class="stat-label">Content Scheduled</div>
+    </div>
+    <div class="card">
+      <div class="stat-icon">🎬</div>
+      <div class="stat-value">08</div>
+      <div class="stat-label">Reels This Month</div>
+    </div>
+    <div class="card full">
+      <div class="row">
+        <div>
+          <div class="stat-label">YOUR ACTIVE PACKAGE</div>
+          <div class="stat-value" style="font-size:20px">Growth Plan</div>
+          <p class="muted">Instagram + Facebook Marketing</p>
+        </div>
+        <span class="tag green">ACTIVE</span>
+      </div>
+      <div class="progress"><div></div></div>
+      <div class="row">
+        <span class="muted">Monthly content progress</span>
+        <b>65%</b>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <h3>Upcoming Content</h3>
+    <button class="btn secondary" onclick="showPage('planner')">View All →</button>
+  </div>
+
+  <div id="homeContent"></div>
+
+  <div class="section-title"><h3>Billing Overview</h3></div>
+  <div class="card">
+    <div class="row">
+      <div>
+        <div class="muted">Next billing date</div>
+        <div class="stat-value" style="font-size:20px">05 Jan 2027</div>
+      </div>
+      <span class="tag green">ACTIVE</span>
+    </div>
+    <p class="muted">Package amount: ₹4,000 / month</p>
+    <button class="btn blue" style="margin-top:15px"
+      onclick="showPage('billing')">View Billing Details</button>
+  </div>
+
+  <div class="notice">
+    💡 <b>DesignX Update</b><br>
+    Your brand's next content schedule is ready. Check your planner!
+  </div>
+</section>
+
+
+<!-- CONTENT PLANNER -->
+<section class="page" id="planner">
+  <div class="section-title">
+    <h3>Content Planner 📆</h3>
+    <span class="tag">JANUARY 2027</span>
+  </div>
+  <p class="muted" style="margin-bottom:16px">
+    Track your upcoming posts and content approvals.
+  </p>
+  <div id="plannerList"></div>
+</section>
+
+
+<!-- NOTIFICATIONS -->
+<section class="page" id="notifications">
+  <div class="section-title">
+    <h3>Notifications 🔔</h3>
+    <button class="btn secondary" onclick="clearNotifications()">Clear All</button>
+  </div>
+
+  <div class="notice">
+    Enable browser notifications to receive alerts when this app is open.
+    <br><br>
+    <button class="btn primary" onclick="enableNotifications()">
+      Enable Notifications
+    </button>
+  </div>
+  <div id="notificationList" style="margin-top:18px"></div>
+</section>
+
+
+<!-- BILLING -->
+<section class="page" id="billing">
+  <div class="section-title"><h3>My Billing 💳</h3></div>
+
+  <div class="card">
+    <div class="muted">Current package</div>
+    <div class="stat-value">Growth Plan</div>
+    <p class="muted">Instagram + Facebook Marketing</p>
+    <div class="progress"><div></div></div>
+    <div class="row">
+      <span class="muted">Monthly package</span>
+      <b>₹4,000</b>
+    </div>
+    <hr style="border:0;border-top:1px solid #eee;margin:17px 0">
+    <div class="row">
+      <span class="muted">Billing date</span>
+      <b>05 January 2027</b>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <span class="muted">Payment status</span>
+      <span class="tag green">PAID</span>
+    </div>
+  </div>
+
+  <div class="section-title"><h3>Payment History</h3></div>
+  <div class="item">
+    <div class="row">
+      <b>December 2026</b>
+      <span class="tag green">PAID</span>
+    </div>
+    <p>₹4,000 · 05 December 2026</p>
+  </div>
+  <div class="item">
+    <div class="row">
+      <b>November 2026</b>
+      <span class="tag green">PAID</span>
+    </div>
+    <p>₹4,000 · 05 November 2026</p>
+  </div>
+</section>
+
+
+<!-- SERVICES -->
+<section class="page" id="services">
+  <div class="section-title"><h3>My Services 🚀</h3></div>
+
+  <div class="item">
+    <h4>📱 Instagram Marketing</h4>
+    <p>Posts, reels, captions, hashtags and content planning.</p>
+    <span class="tag green">ACTIVE</span>
+  </div>
+  <div class="item">
+    <h4>📘 Facebook Marketing</h4>
+    <p>Social media management and audience engagement.</p>
+    <span class="tag green">ACTIVE</span>
+  </div>
+  <div class="item">
+    <h4>🔍 SEO & Google Presence</h4>
+    <p>Research-based SEO and online visibility.</p>
+    <span class="tag gray">AVAILABLE</span>
+  </div>
+  <div class="item">
+    <h4>💼 LinkedIn Marketing</h4>
+    <p>Professional branding and business growth.</p>
+    <span class="tag gray">AVAILABLE</span>
+  </div>
+  <div class="item">
+    <h4>🎯 Meta Ads & Lead Generation</h4>
+    <p>Campaign setup and lead generation services.</p>
+    <span class="tag gray">AVAILABLE</span>
+  </div>
+</section>
+
+
+<!-- PROFILE -->
+<section class="page" id="profile">
+  <div class="section-title"><h3>My Account 👤</h3></div>
+
+  <div class="card">
+    <div class="avatar" style="width:60px;height:60px">DX</div>
+    <h3 style="margin-top:15px" id="profileName">Rahul Sharma</h3>
+    <p class="muted">Premium Marketing Client</p>
+  </div>
+
+  <div class="section-title"><h3>Business Details</h3></div>
+
+  <label>Client Name</label>
+  <input id="nameInput" value="Rahul Sharma">
+
+  <label>Business Name</label>
+  <input id="businessInput" value="Rahul Enterprises">
+
+  <label>Phone Number</label>
+  <input id="phoneInput" value="+91 9876543210">
+
+  <label>Email Address</label>
+  <input id="emailInput" value="rahul@example.com">
+
+  <button class="btn primary" style="width:100%" onclick="saveProfile()">
+    Save Profile
+  </button>
+
+  <div class="section-title"><h3>Need Help?</h3></div>
+  <div class="item">
+    <h4>💬 Contact DesignX Support</h4>
+    <p>Our team is here to help you with your marketing services.</p>
+    <button class="btn green" style="margin-top:12px"
+      onclick="contactSupport()">Chat on WhatsApp</button>
+  </div>
+</section>
+
+<footer>POWERED BY DESIGNX 24×7<br>Strategy + Creativity + Execution + Growth</footer>
+
+</div>
+
+
+<nav>
+  <button class="active" onclick="showPage('dashboard',this)">
+    <b>⌂</b>Home
+  </button>
+  <button onclick="showPage('planner',this)">
+    <b>▦</b>Planner
+  </button>
+  <button onclick="showPage('notifications',this)">
+    <b>♧</b>Alerts <span class="badge" id="alertCount">3</span>
+  </button>
+  <button onclick="showPage('billing',this)">
+    <b>₹</b>Billing
+  </button>
+  <button onclick="showPage('services',this)">
+    <b>✧</b>Services
+  </button>
+  <button onclick="showPage('profile',this)">
+    <b>☻</b>Profile
+  </button>
+</nav>
+
+
+<script>
+
+// DEMO CONTENT DATA
+let content = [
+ {date:"15 Jan",title:"Instagram Reel - Brand Introduction",
+  type:"REEL",status:"Ready for Approval"},
+ {date:"17 Jan",title:"Educational Carousel Post",
+  type:"POST",status:"Scheduled"},
+ {date:"19 Jan",title:"Product Promotional Reel",
+  type:"REEL",status:"In Progress"},
+ {date:"21 Jan",title:"Customer Testimonial",
+  type:"POST",status:"Pending"}
+];
+
+let notifications = [
+ {title:"New content uploaded",desc:"Your brand introduction reel is ready for approval.",time:"10 minutes ago"},
+ {title:"Payment received",desc:"Your monthly package payment has been updated.",time:"Yesterday"},
+ {title:"Content scheduled",desc:"Your next Instagram post is scheduled.",time:"2 days ago"}
+];
+
+function renderContent(){
+ const html = content.map((c,i)=>`
+ <div class="item">
+  <div class="row">
+   <span class="tag">${c.type}</span>
+   <span class="muted">${c.date} January 2027</span>
+  </div>
+  <h4 style="margin-top:12px">${c.title}</h4>
+  <div class="row">
+   <span class="tag ${c.status==="Scheduled"?"blue":c.status==="Ready for Approval"?"green":"gray"}">${c.status}</span>
+   ${c.status==="Ready for Approval"?
+   `<button class="btn primary" onclick="approve(${i})">Review</button>`:""}
+  </div>
+ </div>`).join("");
+
+ document.getElementById("plannerList").innerHTML=html;
+ document.getElementById("homeContent").innerHTML=content.slice(0,2).map(c=>`
+ <div class="item">
+  <h4>${c.title}</h4>
+  <p>${c.date} January 2027 · ${c.status}</p>
+ </div>`).join("");
+ document.getElementById("postCount").innerText=content.length;
+}
+
+function renderNotifications(){
+ document.getElementById("notificationList").innerHTML=
+ notifications.length ? notifications.map(n=>`
+ <div class="item">
+  <div class="row">
+   <h4>${n.title}</h4>
+   <span class="tag blue">NEW</span>
+  </div>
+  <p>${n.desc}</p>
+  <p style="margin-top:8px">${n.time}</p>
+ </div>`).join("") :
+ '<div class="empty">No notifications right now.</div>';
+
+ document.getElementById("alertCount").innerText=notifications.length;
+}
+
+function approve(i){
+ let action=confirm("Approve this content?");
+ if(action){
+  content[i].status="Approved";
+  notifications.unshift({
+   title:"Content approved",
+   desc:content[i].title+" has been approved.",
+   time:"Just now"
+  });
+  renderContent();
+  renderNotifications();
+  alert("Thank you! Your approval has been recorded in this demo.");
+ }
+}
+
+function showPage(page,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(page).classList.add("active");
+
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(button) button.classList.add("active");
+ else {
+  const index={dashboard:0,planner:1,notifications:2,billing:3,services:4,profile:5}[page];
+  document.querySelectorAll("nav button")[index].classList.add("active");
+ }
+ window.scrollTo(0,0);
+}
+
+function clearNotifications(){
+ notifications=[];
+ renderNotifications();
+}
+
+function saveProfile(){
+ let name=document.getElementById("nameInput").value;
+ document.getElementById("profileName").innerText=name;
+ document.getElementById("clientName").innerText=name.split(" ")[0];
+ alert("Profile updated in this demo!");
+}
+
+function contactSupport(){
+ window.open("https://wa.me/919876543210?text=Hello%20DesignX,%20I%20need%20support","_blank");
+}
+
+async function enableNotifications(){
+ if(!("Notification" in window)){
+  alert("Notifications are not supported by this browser.");
+  return;
+ }
+ if(!window.isSecureContext){
+  alert("Please open this app using HTTPS hosting to enable browser notifications.");
+  return;
+ }
+ let permission=await Notification.requestPermission();
+ if(permission==="granted"){
+  new Notification("DesignX 24×7",{
+   body:"Notifications enabled successfully!"
+  });
+ }else{
+  alert("Please allow notifications in your browser settings.");
+ }
+}
+
+renderContent();
+renderNotifications();
+
+</script>
+</body>
+</html>
